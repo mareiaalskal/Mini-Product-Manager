@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Product Manager</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Mini Product Manager</h1>
+    </header>
+
+    <main>
+      <section class="products-section">
+        <h2>Our Products</h2>
+
+        <!-- Search & Filters -->
+        <div class="filters">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search products..."
+          />
+
+          <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="electronics">Electronics</option>
+            <option value="jewelery">Jewelery</option>
+            <option value="men's clothing">Men's Clothing</option>
+            <option value="women's clothing">Women's Clothing</option>
+          </select>
+
+          <select id="sortFilter">
+            <option value="default">Default</option>
+            <option value="asc">Price: Low to High</option>
+            <option value="desc">Price: High to Low</option>
+          </select>
+
+          <button id="resetFilters">Reset Filters</button>
+        </div>
+
+        <!-- Summary -->
+        <div id="summary"></div>
+
+        <button type="button" id="showFormBtn">+ Add New Product</button>
+
+        <!-- Product Form -->
+        <form id="productForm" hidden>
+          <input type="text" id="title" placeholder="Product Title" />
+
+          <input type="number" id="price" placeholder="Product Price" />
+
+          <div class="image-upload">
+            <label for="image">Product Image</label>
+            <input type="file" id="image" accept="image/*" />
+            <img id="imagePreview" alt="Image Preview" hidden />
+          </div>
+
+          <select id="category">
+            <option value="">Select Category</option>
+            <option value="electronics">Electronics</option>
+            <option value="jewelery">Jewelery</option>
+            <option value="men's clothing">Men's Clothing</option>
+            <option value="women's clothing">Women's Clothing</option>
+          </select>
+
+          <p id="formError"></p>
+
+          <button type="submit" id="submitBtn">Add Product</button>
+        </form>
+
+        <!-- Products -->
+        <div id="productsContainer"></div>
+      </section>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
